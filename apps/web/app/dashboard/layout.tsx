@@ -89,6 +89,18 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     };
   }, [isPending, session, router]);
 
+  // Profile settings dispatch this after a successful save so the sidebar
+  // avatar/name stay in sync without a full page reload.
+  useEffect(() => {
+    function onUserUpdated() {
+      apiFetch<ApiUser>("/api/users/me")
+        .then(setUser)
+        .catch(() => {});
+    }
+    window.addEventListener("pizzahub:user-updated", onUserUpdated);
+    return () => window.removeEventListener("pizzahub:user-updated", onUserUpdated);
+  }, []);
+
   async function handleLogout() {
     await signOut();
     toast.success("Logged out successfully");
