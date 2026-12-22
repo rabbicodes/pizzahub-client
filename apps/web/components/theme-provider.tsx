@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -47,7 +48,11 @@ function ThemeHotkey() {
         return
       }
 
-      if (event.key.toLowerCase() !== "d") {
+      // Check event.key before calling toLowerCase()
+      if (
+        typeof event.key !== "string" ||
+        event.key.toLowerCase() !== "d"
+      ) {
         return
       }
 
