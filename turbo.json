@@ -5,7 +5,14 @@
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "env": ["MONGODB_URI", "MONGODB_DATABASE", "BETTER_AUTH_SECRET", "BETTER_AUTH_URL"],
+      "env": [
+        "MONGODB_URI",
+        "MONGODB_DATABASE",
+        "BETTER_AUTH_SECRET",
+        "BETTER_AUTH_URL",
+        "GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET"
+      ],
       "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"]
     },
     "lint": {
