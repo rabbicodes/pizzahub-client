@@ -22,6 +22,17 @@ export const auth = betterAuth({
     minPasswordLength: 6,
     maxPasswordLength: 128,
   },
+  // BA defaults (max 3 sign-ups per 10s window) break legitimate multi-account
+  // flows; keep brute-force protection with per-minute budgets instead.
+  rateLimit: {
+    window: 60,
+    max: 100,
+    customRules: {
+      "/sign-up/email": { window: 60, max: 15 },
+      "/sign-in/email": { window: 60, max: 30 },
+      "/token": { window: 60, max: 300 },
+    },
+  },
   socialProviders: {
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID as string,
